@@ -14,10 +14,12 @@ def receber(sock):
             break
 
 def main():
-    nome = input("Seu nome: ")
+    
 
     cliente = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     cliente.connect((HOST, PORT))
+    
+    nome = input("Seu nome: ")
 
     thread = threading.Thread(target=receber, args=(cliente,))
     thread.start()
